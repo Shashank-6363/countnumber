@@ -1,24 +1,32 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
 
 function App() {
+  // Build a counter with Increment, Decrement, Reset buttons.
+  let [counterNumber, setCountNumber] = useState(0);
+  let handleIncrementNumbers = () => {
+    let newNumber = ++counterNumber;
+    console.log(newNumber);
+    setCountNumber(newNumber);
+  }
+
+  let handleDecrementNumbers = () => {
+    let newNumber = --counterNumber;
+    console.log(newNumber);
+    setCountNumber(newNumber);
+  }
+
+  let handleResetNumbers = () => {
+    setCountNumber(0);
+    console.log(counterNumber);
+  }
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <center>
+      <h1>{counterNumber}</h1>
+      <button onClick={handleIncrementNumbers}>Increment</button>
+      <button onClick={handleDecrementNumbers}>Decrement</button>
+      <button onClick={handleResetNumbers}>Reset</button>
+
+    </center>
   );
 }
 
